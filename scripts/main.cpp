@@ -43,6 +43,7 @@ main_window::main_window() :
 		rc = new reader_component();
 		main_layout.addWidget(rc);
 	};
+        
 }
 
 

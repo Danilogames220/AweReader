@@ -4,6 +4,7 @@
 #include <QtWidgets>
 #include <mupdf/fitz.h>
 
+#include <qmenubar.h>
 #include <qscrollarea.h>
 
 #include "../global-variables.hpp"
@@ -26,13 +27,18 @@ class reader_component : public QWidget {
 		QVBoxLayout reader_c_layout;
 
 		// top panel
+                // first bar
+                QMenuBar reader_file_m_bar;
+                QMenuBar reader_nav_m_bar;
+
 		QWidget top_panel;
-		QHBoxLayout top_layout;
+		QVBoxLayout top_layout;
 			QPushButton back_button;
 			QLabel current_path_label;
 		
 		// where the pages will get displayed in the window
 		QWidget pages_container;
+                QSplitter pages_split;
 		QHBoxLayout pages_layout;
 			ImageViewer page_viewer;
 			page_data **pages;
