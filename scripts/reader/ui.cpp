@@ -35,6 +35,9 @@ void reader_component::init_ui() {
 
         // side window for pages
         auto side_bar_button =  new QPushButton(">");
+        side_bar_button->setFixedWidth(50);
+        //side_bar_button->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+        
         side_bar_button->setToolTip("Show/Hide Side bar");
         reader_nav_m_bar->addWidget(side_bar_button);
 
@@ -43,9 +46,19 @@ void reader_component::init_ui() {
 
         reader_nav_m_bar->addWidget(line1);
 
-        //auto spacer = new Q;
+        reader_nav_m_bar->addStretch();
+        reader_nav_m_bar->addWidget(&prev_button);
+        
+        auto current_page_line = new QLineEdit("1");
+        current_page_line->setFixedWidth(50);
 
-        //top_layout.addWidget(reader_nav_m_bar);
+        reader_nav_m_bar->addWidget(current_page_line);
+	reader_nav_m_bar->addWidget(&current_page);
+        
+        reader_nav_m_bar->addWidget(&next_button);
+        reader_nav_m_bar->addStretch();
+        
+
         /*
         top_layout.addWidget(reader_nav_m_bar);
         *
@@ -74,20 +87,33 @@ void reader_component::init_ui() {
 	page_viewer.setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
 	//pages_layout.setContentsMargins(0, 0, 0, 0);
         
-        QWidget * test_widget = new QWidget();
-	test_widget->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
-        QVBoxLayout *test_layout = new QVBoxLayout(test_widget);
+        //auto bbb = new QPushButton();
+        auto side_bar_tabs = new QTabWidget();
         
+        QWidget * test_widget1 = new QWidget();
+        QVBoxLayout *test_layout1 = new QVBoxLayout(test_widget1);
+	test_widget1->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
         QLabel * test_label1 = new QLabel("Bookmarks");
         QPushButton * test_button1 = new QPushButton("button 1");
         QPushButton * test_button2 = new QPushButton("button 2");
-        test_layout->addWidget(test_label1);
-        test_layout->addWidget(test_button1);
-        test_layout->addWidget(test_button2);
-        test_layout->addStretch();
+        test_layout1->addWidget(test_label1);
+        test_layout1->addWidget(test_button1);
+        test_layout1->addWidget(test_button2);
+        test_layout1->addStretch();
+        side_bar_tabs->addTab(test_widget1, "Bookmarks");
+
+        QWidget * test_widget2 = new QWidget();
+        QVBoxLayout *test_layout2 = new QVBoxLayout(test_widget2);
+	test_widget2->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
+        QLabel * test_label2 = new QLabel("Content");
+        QPushButton * c_button1 = new QPushButton("Section 1");
+        test_layout2->addWidget(test_label2);
+        test_layout2->addWidget(c_button1);
+        test_layout2->addStretch();
+        side_bar_tabs->addTab(test_widget2, "Content");
 
 
-        pages_split.addWidget(test_widget);
+        pages_split.addWidget(side_bar_tabs);
         pages_split.addWidget(&page_viewer);
 
         pages_layout.addWidget(&pages_split);
@@ -102,9 +128,9 @@ void reader_component::init_ui() {
 
 	current_page.setAlignment(Qt::AlignCenter);
 
-	bb_layout.addWidget(&prev_button);
-	bb_layout.addWidget(&current_page);
-	bb_layout.addWidget(&next_button);
+	//bb_layout.addWidget(&prev_button);
+	//bb_layout.addWidget(&current_page);
+	//bb_layout.addWidget(&next_button);
 
 
 }
