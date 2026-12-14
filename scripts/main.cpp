@@ -39,13 +39,14 @@ main_window::main_window() :
 	if (QCoreApplication::arguments().size() > 1) {
 		printf("Opening \"%s\"\n", QCoreApplication::arguments()[1].toStdString().c_str());
 		file_path = QCoreApplication::arguments()[1].toStdString();
-		
+	        
+                
 		rc = new reader_component();
 		main_layout.addWidget(rc);
-	};
+                
+        };
         
 }
-
 
 int main(int argc, char * argv[]) {
 	QApplication app(argc, argv);

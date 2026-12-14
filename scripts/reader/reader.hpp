@@ -23,18 +23,18 @@ class reader_component : public QWidget {
 	// UI stuff
 	public: 
 		reader_component();
-		~reader_component();
+		//~reader_component();
 		QVBoxLayout reader_c_layout;
 
 		// top panel
                 // first bar
-                QMenuBar reader_file_m_bar;
-                QMenuBar reader_nav_m_bar;
+                QMenuBar *reader_file_m_bar;
+                QMenuBar *reader_nav_m_bar;
 
 		QWidget top_panel;
 		QVBoxLayout top_layout;
-			QPushButton back_button;
-			QLabel current_path_label;
+			//QPushButton back_button;
+			//QLabel current_path_label;
 		
 		// where the pages will get displayed in the window
 		QWidget pages_container;
@@ -57,8 +57,13 @@ class reader_component : public QWidget {
 		uint64_t current_page_index;
 
 		bool can_resize;
+                
 
 		void set_page(int index);
+
+                void init();
+                void init_ui();
+
 	public slots:
 		void zoom_page(float zoom_factor);
 		
@@ -68,7 +73,7 @@ class reader_component : public QWidget {
 		void set_prev_page();
 		
 		void test_print();
-		void init();
+		//void init();
 	signals:
 		void widgetShow();	
 };
