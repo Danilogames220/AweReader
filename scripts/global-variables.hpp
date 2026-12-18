@@ -6,13 +6,6 @@
 
 #include <string>
 
-// path of the pdf
-extern std::string file_path;
-// dir where the executable is in
-extern QDir main_dir; 
-// main dir where the app will pull the files from
-extern QDir homepage_dir; 
-
 // Used in the reader
 class page_data {
 	public:

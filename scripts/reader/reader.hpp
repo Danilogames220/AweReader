@@ -22,14 +22,14 @@ class reader_component : public QWidget {
 
 	// UI stuff
 	public: 
-		reader_component();
+		reader_component(std::string doc_path);
 		//~reader_component();
 		QVBoxLayout reader_c_layout;
 
 		// top panel
                 // first bar
                 QMenuBar *reader_file_m_bar;
-                QMenuBar *reader_nav_m_bar;
+                //QMenuBar *reader_nav_m_bar;
 
 		QWidget top_panel;
 		QVBoxLayout top_layout;
@@ -52,6 +52,8 @@ class reader_component : public QWidget {
 
 	// stuff related to processing the file
 	private: 
+                std::string doc_path;
+
 		pdf_handler handler;
 
 		uint64_t current_page_index;

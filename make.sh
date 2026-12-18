@@ -23,10 +23,10 @@ clean () {
 
 }
 
-if [[ -z $1 ]]; then 
-	echo "ERROR: no command line argument specified"
-	exit 0
-fi
+#if [[ -z $1 ]]; then 
+#	echo "ERROR: no command line argument specified"
+#        exit 0
+#fi
 
 # generate compile_commands.json
 if [[ $1 == "cc" ]]; then 

@@ -53,9 +53,9 @@ void reader_component::init() {
 }
 
 
-reader_component::reader_component() :
+reader_component::reader_component(std::string doc_path) :
 	QWidget(),
-	handler(file_path.c_str()),
+	handler(doc_path.c_str()),
 	reader_c_layout(this),
 	
         // top panel
